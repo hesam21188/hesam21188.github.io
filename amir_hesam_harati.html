@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AmirHesam Harati - Personal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Work+Sans:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style type="text/tailwindcss">
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes typewriter {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes slideInUp {
+        from {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 5px 0px rgba(220, 95, 0, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 20px 10px rgba(220, 95, 0, 0.1);
+        }
+      }
+      @keyframes animated-gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      @keyframes bounce-subtle {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      :root {
+        --bg-color: #eeeeee;
+        --secondary-color: #686d76;
+        --dark-color: #373a40;
+        --accent-color: #dc5f00;
+      }
+      body {
+        background-color: var(--bg-color);
+        font-family: "Work Sans", sans-serif;
+        color: var(--dark-color);
+        position: relative;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+          var(--secondary-color) 0.5px,
+          transparent 0.5px
+        );
+        background-size: 15px 15px;
+        animation: animated-gradient 15s ease infinite;
+        z-index: -1;
+        opacity: 0.3;
+      }
+      .font-spacemono {
+        font-family: "Space Mono", monospace;
+      }
+      .bg-dark {
+        background-color: var(--dark-color);
+      }
+      .text-accent {
+        color: var(--accent-color);
+      }
+      .border-accent {
+        border-color: var(--accent-color);
+      }
+      .text-secondary {
+        color: var(--secondary-color);
+      }
+      .border-secondary {
+        border-color: var(--secondary-color);
+      }
+      .hover\:text-accent:hover {
+        color: var(--accent-color);
+      }
+      .blinking-cursor {
+        animation: blink 1s step-end infinite;
+      }
+      .typewriter-text {
+        overflow: hidden;
+        border-right: 0.15em solid var(--accent-color);
+        white-space: nowrap;
+        margin: 0 auto;
+        letter-spacing: 0.1em;
+        animation: typewriter 3.5s steps(40, end), blink 0.75s step-end infinite;
+      }
+      .group .arrow-animate {
+        transition: transform 0.3s ease;
+      }
+      .group:hover .arrow-animate {
+        transform: translateX(5px) rotate(0deg);
+      }
+      .nav-link::after {
+        content: "";
+        display: block;
+        width: 0;
+        height: 2px;
+        background: var(--accent-color);
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .animated-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+      .animated-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .animated-divider {
+        height: 2px;
+        width: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--secondary-color),
+          var(--accent-color),
+          var(--secondary-color),
+          transparent
+        );
+        background-size: 200% 200%;
+        animation: animated-gradient 3s ease infinite;
+      }
+      .team-avatar {
+        transition: all 0.3s ease;
+      }
+      .group:hover .team-avatar {
+        transform: scale(1.1) translateY(-5px);
+        border-color: var(--accent-color);
+        box-shadow: 0 10px 20px -5px rgba(220, 95, 0, 0.3);
+        animation: bounce-subtle 1s ease-in-out;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <div class="min-h-screen flex flex-col bg-opacity-95 bg-[var(--bg-color)]">
+      <header
+        class="bg-dark text-white p-4 sticky top-0 z-50 backdrop-blur-sm border-b border-secondary/20 shadow-lg"
+      >
+        <div class="container mx-auto flex justify-between items-center px-4">
+          <a
+            class="text-2xl font-bold font-spacemono transition-transform hover:scale-105"
+            href="#"
+          >
+            <span class="text-accent">&lt;</span>AmirHesam<span
+              class="text-accent"
+              >/&gt;</span
+            >
+          </a>
+          <nav
+            class="hidden md:flex space-x-8 items-center font-spacemono text-sm"
+          >
+            <a class="text-gray-300 transition-colors nav-link" href="#intro"
+              >whoami</a
+            >
+            <a class="text-gray-300 transition-colors nav-link" href="#projects"
+              >ls -l projects</a
+            >
+            <a class="text-gray-300 transition-colors nav-link" href="#team"
+              >cat team.log</a
+            >
+            <a class="text-gray-300 transition-colors nav-link" href="#cta"
+              >get-in-touch</a
+            >
+            <a
+              class="bg-accent text-dark font-bold py-2 px-4 rounded-md hover:bg-opacity-80 transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-accent/40"
+              href="#cta"
+              >Hire Me</a
+            >
+          </nav>
+          <button class="md:hidden flex items-center group">
+            <i
+              class="material-icons text-white transition-transform group-hover:rotate-90"
+              >menu</i
+            >
+          </button>
+        </div>
+      </header>
+      <main class="flex-grow">
+        <section
+          class="container mx-auto py-24 px-4 text-center animated-section"
+          id="intro"
+        >
+          <h1
+            class="text-5xl md:text-6xl font-bold font-spacemono text-dark mb-4"
+          >
+            AmirHesam Harati
+          </h1>
+          <div class="flex justify-center">
+            <p
+              class="text-xl text-secondary max-w-2xl mx-auto font-spacemono typewriter-text"
+            >
+              Backend engineer · Open-source contributor · Arcflow founder
+            </p>
+          </div>
+          <div class="mt-12">
+            <div
+              class="bg-dark rounded-lg shadow-2xl max-w-2xl mx-auto transition-all duration-500 hover:shadow-accent/20 hover:-translate-y-2"
+            >
+              <div
+                class="bg-secondary/30 rounded-t-lg px-4 py-2 flex items-center"
+              >
+                <div
+                  class="w-3 h-3 rounded-full bg-red-500 mr-2 transition-transform hover:scale-125"
+                ></div>
+                <div
+                  class="w-3 h-3 rounded-full bg-yellow-500 mr-2 transition-transform hover:scale-125"
+                ></div>
+                <div
+                  class="w-3 h-3 rounded-full bg-green-500 transition-transform hover:scale-125"
+                ></div>
+                <div
+                  class="flex-grow text-center text-sm font-spacemono text-gray-300"
+                >
+                  /bin/bash
+                </div>
+              </div>
+              <div class="p-6 text-left font-spacemono text-gray-300 text-sm">
+                <p>
+                  <span class="text-green-400">user@local</span>:<span
+                    class="text-blue-400"
+                    >~</span
+                  >$ ./about_me.sh
+                </p>
+                <p class="mt-2 text-gray-400">
+                  Hi — I’m AmirHesam. I build production-ready backend systems (Django/DRF and Go/Fiber), design APIs, and maintain open-source tools that make developers' lives easier.
+                </p>
+                <p class="mt-4">
+                  <span class="text-green-400">user@local</span>:<span
+                    class="text-blue-400"
+                    >~</span
+                  >$ <span class="blinking-cursor">_</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-16 text-accent animate-bounce">
+            <a href="#projects"
+              ><span class="material-icons text-4xl"
+                >keyboard_arrow_down</span
+              ></a
+            >
+          </div>
+        </section>
+        <div class="relative py-10">
+          <div aria-hidden="true" class="absolute inset-0 flex items-center">
+            <div class="animated-divider"></div>
+          </div>
+        </div>
+        <section class="py-20 animated-section" id="projects">
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16 font-spacemono">
+              <span class="text-accent">[</span> My Open Source Projects
+              <span class="text-accent">]</span>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div
+                class="bg-white/50 backdrop-blur-sm border border-secondary rounded-lg p-6 group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-accent"
+              >
+                <div class="flex items-center mb-4">
+                  <span
+                    class="material-icons text-accent mr-3 text-3xl transition-transform group-hover:rotate-12"
+                    >download</span
+                  >
+                  <h3 class="text-xl font-bold text-dark">maktabkhooneh-downloader</h3>
+                </div>
+                <p class="text-secondary mb-4 min-h-[100px]">
+                  A CLI tool to download courses from Maktabkhooneh. Focused on reliability and easy offline access.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Python</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#CLI</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Automation</span
+                  >
+                </div>
+                <a
+                  class="text-accent font-bold hover:underline flex items-center group"
+                  href="https://github.com/hesam21188/maktabkhooneh-downloader"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub
+                  <span class="material-icons arrow-animate ml-1"
+                    >arrow_forward</span
+                  ></a
+                >
+              </div>
+
+              <div
+                class="bg-white/50 backdrop-blur-sm border border-secondary rounded-lg p-6 group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-accent"
+              >
+                <div class="flex items-center mb-4">
+                  <span
+                    class="material-icons text-accent mr-3 text-3xl transition-transform group-hover:rotate-12"
+                    >rss_feed</span
+                  >
+                  <h3 class="text-xl font-bold text-dark">khabaramKon</h3>
+                </div>
+                <p class="text-secondary mb-4 min-h-[100px]">
+                  A news aggregation and automation project by Arcflow. Built to experiment with data pipelines and quick automation tasks.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Python</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#ETL</span
+                  >
+                </div>
+                <a
+                  class="text-accent font-bold hover:underline flex items-center group"
+                  href="https://github.com/arc-flow/khabaramKon"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub
+                  <span class="material-icons arrow-animate ml-1"
+                    >arrow_forward</span
+                  ></a
+                >
+              </div>
+
+              <div
+                class="bg-white/50 backdrop-blur-sm border border-secondary rounded-lg p-6 group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-accent"
+              >
+                <div class="flex items-center mb-4">
+                  <span
+                    class="material-icons text-accent mr-3 text-3xl transition-transform group-hover:rotate-12"
+                    >sms</span
+                  >
+                  <h3 class="text-xl font-bold text-dark">SMS-dude</h3>
+                </div>
+                <p class="text-secondary mb-4 min-h-[100px]">
+                  SMS automation tool (Arcflow) for sending and testing programmatic SMS workflows and integrations.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Automation</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Integrations</span
+                  >
+                </div>
+                <a
+                  class="text-accent font-bold hover:underline flex items-center group"
+                  href="https://github.com/arc-flow/SMS-dude"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub
+                  <span class="material-icons arrow-animate ml-1"
+                    >arrow_forward</span
+                  ></a
+                >
+              </div>
+
+              <div
+                class="bg-white/50 backdrop-blur-sm border border-secondary rounded-lg p-6 group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-accent"
+              >
+                <div class="flex items-center mb-4">
+                  <span
+                    class="material-icons text-accent mr-3 text-3xl transition-transform group-hover:rotate-12"
+                    >code</span
+                  >
+                  <h3 class="text-xl font-bold text-dark">myBlog — Backend (DRF)</h3>
+                </div>
+                <p class="text-secondary mb-4 min-h-[100px]">
+                  A Django REST Framework backend for a personal blog: posts, comments, authentication, and APIs for production use.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Django</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#DRF</span
+                  >
+                </div>
+                <a
+                  class="text-accent font-bold hover:underline flex items-center group"
+                  href="https://github.com/hesam21188/myBlog-Backend-DRF-"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub
+                  <span class="material-icons arrow-animate ml-1"
+                    >arrow_forward</span
+                  ></a
+                >
+              </div>
+
+              <div
+                class="bg-white/50 backdrop-blur-sm border border-secondary rounded-lg p-6 group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-accent"
+              >
+                <div class="flex items-center mb-4">
+                  <span
+                    class="material-icons text-accent mr-3 text-3xl transition-transform group-hover:rotate-12"
+                    >laptop_mac</span
+                  >
+                  <h3 class="text-xl font-bold text-dark">myBlog — Frontend (React)</h3>
+                </div>
+                <p class="text-secondary mb-4 min-h-[100px]">
+                  React frontend for myBlog focusing on performance and a simple authoring UI.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#React</span
+                  >
+                  <span
+                    class="text-xs font-spacemono bg-dark text-white px-2 py-1 rounded transition-all hover:bg-accent hover:text-dark cursor-pointer transform hover:scale-110"
+                    >#Frontend</span
+                  >
+                </div>
+                <a
+                  class="text-accent font-bold hover:underline flex items-center group"
+                  href="https://github.com/hesam21188/myBlog-FrontEnd-React-"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub
+                  <span class="material-icons arrow-animate ml-1"
+                    >arrow_forward</span
+                  ></a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="bg-dark text-white py-20 animated-section" id="team">
+          <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12 font-spacemono">
+              // Core Contributors
+            </h2>
+            <div class="flex flex-wrap justify-center items-center gap-12">
+              <div class="text-center group">
+                <img
+                  alt="AmirHesam"
+                  class="w-24 h-24 rounded-full mx-auto border-4 border-secondary grayscale group-hover:grayscale-0 team-avatar"
+                  src="https://github.com/hesam21188.png"
+                />
+                <p class="mt-4 font-spacemono text-lg">AmirHesam</p>
+                <p
+                  class="text-secondary text-sm group-hover:text-accent transition-colors"
+                >
+                  Backend Engineer · Arcflow
+                </p>
+              </div>
+
+              <div class="text-center group">
+                <img
+                  alt="Arcflow org"
+                  class="w-24 h-24 rounded-full mx-auto border-4 border-secondary grayscale group-hover:grayscale-0 team-avatar"
+                  src="https://avatars.githubusercontent.com/u/000000?v=4"
+                />
+                <p class="mt-4 font-spacemono text-lg">Arcflow</p>
+                <p
+                  class="text-secondary text-sm group-hover:text-accent transition-colors"
+                >
+                  Project Team
+                </p>
+              </div>
+
+              <div class="text-center group">
+                <img
+                  alt="Open-source contributors"
+                  class="w-24 h-24 rounded-full mx-auto border-4 border-secondary grayscale group-hover:grayscale-0 team-avatar"
+                  src="https://avatars.githubusercontent.com/u/583231?v=4"
+                />
+                <p class="mt-4 font-spacemono text-lg">Community</p>
+                <p
+                  class="text-secondary text-sm group-hover:text-accent transition-colors"
+                >
+                  Contributors
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="py-20 animated-section" id="cta">
+          <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4 font-spacemono">
+              Want to collaborate?
+            </h2>
+            <p class="text-lg text-secondary mb-8 max-w-xl mx-auto">
+              I’m available for freelance work and collaborations. If you have a backend-heavy project, an API design challenge, or need help scaling services — let’s talk.
+            </p>
+            <a
+              class="bg-accent text-dark font-bold py-4 px-8 rounded-lg text-xl hover:bg-opacity-80 transition-all inline-block shadow-lg hover:shadow-accent/50 transform hover:scale-105"
+              href="https://github.com/hesam21188"
+              target="_blank"
+              rel="noopener"
+              style="animation: pulse-glow 2s infinite"
+            >
+              View GitHub
+            </a>
+          </div>
+        </section>
+        <section
+          class="py-20 animated-section bg-dark text-white"
+          id="contact-form"
+        >
+          <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 font-spacemono">
+              <span class="text-accent">&lt;</span>Contact<span
+                class="text-accent"
+                >/&gt;</span
+              >
+            </h2>
+            <form class="max-w-xl mx-auto">
+              <div class="relative mb-6 group">
+                <input
+                  class="block py-2.5 px-0 w-full text-sm text-gray-200 bg-transparent border-0 border-b-2 border-secondary appearance-none focus:outline-none focus:ring-0 focus:border-accent peer"
+                  id="name"
+                  name="name"
+                  placeholder=" "
+                  required=""
+                  type="text"
+                />
+                <label
+                  class="absolute text-sm text-secondary duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-accent peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 font-spacemono"
+                  for="name"
+                  >Name</label
+                >
+              </div>
+              <div class="relative mb-6 group">
+                <textarea
+                  class="block py-2.5 px-0 w-full text-sm text-gray-200 bg-transparent border-0 border-b-2 border-secondary appearance-none focus:outline-none focus:ring-0 focus:border-accent peer h-24"
+                  id="message"
+                  name="message"
+                  placeholder=" "
+                  required=""
+                ></textarea>
+                <label
+                  class="absolute text-sm text-secondary duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-accent peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6 font-spacemono"
+                  for="message"
+                  >Message</label
+                >
+              </div>
+              <button
+                class="w-full bg-accent text-dark font-bold py-3 px-6 rounded-lg text-lg hover:bg-opacity-80 transition-all shadow-lg hover:shadow-accent/50 transform hover:scale-105 font-spacemono"
+                style="background-color: var(--accent-color)"
+                type="submit"
+              >
+                Send Message &gt;
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="bg-dark/95 text-gray-300 py-10 border-t-2 border-accent">
+        <div class="container mx-auto text-center px-4">
+          <p class="mb-4 font-spacemono text-lg">initiate_contact();</p>
+          <div class="flex justify-center space-x-6 mb-8">
+            <a
+              class="hover:text-accent transition-transform hover:scale-125 duration-300"
+              href="https://github.com/hesam21188"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="w-8 h-8"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10"
+                  fill-rule="evenodd"
+                ></path>
+              </svg>
+              <span class="sr-only">GitHub</span>
+            </a>
+            <a
+              class="hover:text-accent transition-transform hover:scale-125 duration-300"
+              href="https://twitter.com/"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="w-8 h-8"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.45,16.03 6.17,17.25 8.29,17.29C6.83,18.45 4.97,19.14 2.95,19.14C2.59,19.14 2.23,19.12 1.88,19.07C3.85,20.33 6.32,21.08 9.04,21.08C16,21.08 20.33,15.12 20.33,9.83C20.33,9.64 20.33,9.45 20.32,9.26C21.16,8.68 21.88,7.91 22.46,7.02L22.46,6Z"
+                ></path>
+              </svg>
+              <span class="sr-only">Twitter</span>
+            </a>
+            <a
+              class="hover:text-accent transition-transform hover:scale-125 duration-300"
+              href="https://github.com/hesam21188"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="material-icons text-3xl">email</span>
+              <span class="sr-only">Email</span>
+            </a>
+          </div>
+          <p class="text-sm font-spacemono text-secondary">
+            © 2025 AmirHesam Harati. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const animatedSections = document.querySelectorAll(".animated-section");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+        }
+      );
+      animatedSections.forEach((section) => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
